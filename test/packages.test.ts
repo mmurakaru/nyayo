@@ -48,7 +48,7 @@ test("an isolated project can use the packed workspace packages", (context) => {
     join(directory, "pnpm-workspace.yaml"),
     JSON.stringify({ overrides: dependencies }),
   );
-  run(directory, "pnpm", "install", "--offline", "--ignore-scripts");
+  run(directory, "pnpm", "install", "--prefer-offline", "--no-frozen-lockfile", "--ignore-scripts");
   verifyLanguagePackages(directory);
   verifyContentPackages(directory);
   verifyBinaryPackages(directory);
