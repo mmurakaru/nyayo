@@ -1,9 +1,14 @@
 import { execFile } from "node:child_process";
 
-import type { ScriptOptions, ScriptValue } from "./rex.types.ts";
+import type { ScriptOptions, ScriptValue, Session, SessionListScript } from "./rex.types.ts";
 
-export type { ScriptOptions, ScriptValue } from "./rex.types.ts";
+export type { ScriptOptions, ScriptValue, Session } from "./rex.types.ts";
 
+export function runScript(
+  source: SessionListScript,
+  options: ScriptOptions,
+): Promise<{ sessions: Session[] | null }>;
+export function runScript(source: string, options: ScriptOptions): Promise<ScriptValue>;
 export async function runScript(source: string, options: ScriptOptions): Promise<ScriptValue> {
   const { session, block, args = {} } = options;
 

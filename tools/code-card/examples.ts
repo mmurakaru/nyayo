@@ -202,8 +202,9 @@ const action = await nextStep(3000, 4096);`,
 import { source } from "./sessions.lua";
 
 const agent = { session: "review", block: "agent" };
-const sessions = await runScript(source, agent);`,
-    hover: "const sessions: ScriptValue",
+const result = await runScript(source, agent);
+const sessions = result.sessions ?? [];`,
+    hover: "const sessions: Session[]",
   },
   core: {
     file: "prompt.ts",
