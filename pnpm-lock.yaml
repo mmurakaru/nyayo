@@ -221,6 +221,9 @@ importers:
       '@nyayo/ocaml':
         specifier: workspace:*
         version: link:packages/ocaml
+      '@nyayo/protobuf':
+        specifier: workspace:*
+        version: link:packages/protobuf
       '@nyayo/python':
         specifier: workspace:*
         version: link:packages/python
@@ -417,6 +420,15 @@ importers:
       '@nyayo/core':
         specifier: workspace:*
         version: link:../core
+
+  packages/protobuf:
+    dependencies:
+      '@nyayo/core':
+        specifier: workspace:*
+        version: link:../core
+      protobufjs:
+        specifier: 8.8.1
+        version: 8.8.1
 
   packages/python:
     dependencies:
@@ -2886,6 +2898,9 @@ packages:
     resolution: {integrity: sha512-WkUDrojuJs0xkgGf2udWxa3yGBRxPtxUkB79i6aCZLRgc7PM8fZe9TosfPDcvEpQZbuFASnHYmRLBLUbmLOIIA==}
     engines: {node: '>= 12.0.0'}
 
+  long@5.3.2:
+    resolution: {integrity: sha512-mNAgZ1GmyNhD7AuqnTG3/VQ26o760+ZYBPKjPvugO8+nLbYfX6TVpJPseBvopbdY+qpZ/lKUnmEc1LeZYS3QAA==}
+
   loose-envify@1.4.0:
     resolution: {integrity: sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q==}
     hasBin: true
@@ -3112,6 +3127,10 @@ packages:
 
   property-information@7.2.0:
     resolution: {integrity: sha512-IAtzIB6sUiWaJYrX9smp3V46pBGbBeLFRGdh25kg1334VcBlD8HzhPeNIWQH9zhGmo2itIe25EHt9dQP7G5hmg==}
+
+  protobufjs@8.8.1:
+    resolution: {integrity: sha512-d9e9179bjXSJdpJ3+R9fP8hzXsnKLyxTjHLG1dUzje8a27pPyXCe6PrcRtgx2rjoM3IZzHd2vAs+6J/BsO1k7Q==}
+    engines: {node: '>=12.0.0'}
 
   react-dom@19.3.1:
     resolution: {integrity: sha512-Y0bARz53lhEC1NMCASs0/j+faB/zqt3R8hpvg1e8+61ZVJ4UL0UdC4cBbXfZMcIuhrfgeILTLe+ZeBCavQPtKQ==}
@@ -5476,6 +5495,8 @@ snapshots:
       lightningcss-win32-arm64-msvc: 1.33.0
       lightningcss-win32-x64-msvc: 1.33.0
 
+  long@5.3.2: {}
+
   loose-envify@1.4.0:
     dependencies:
       js-tokens: 4.0.0
@@ -5699,6 +5720,10 @@ snapshots:
   prettier@3.10.3: {}
 
   property-information@7.2.0: {}
+
+  protobufjs@8.8.1:
+    dependencies:
+      long: 5.3.2
 
   react-dom@19.3.1(react@19.3.1):
     dependencies:

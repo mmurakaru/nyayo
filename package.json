@@ -24,6 +24,7 @@
     "@nyayo/lua": "workspace:*",
     "@nyayo/markdown": "workspace:*",
     "@nyayo/ocaml": "workspace:*",
+    "@nyayo/protobuf": "workspace:*",
     "@nyayo/python": "workspace:*",
     "@nyayo/rex": "workspace:*",
     "@nyayo/rust": "workspace:*",

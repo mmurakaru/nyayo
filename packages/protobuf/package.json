@@ -1,0 +1,46 @@
+{
+  "name": "@nyayo/protobuf",
+  "version": "0.0.0",
+  "description": "Encode and decode typed Protocol Buffer messages.",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "type": "module",
+  "exports": {
+    "./register": "./dist/register.js",
+    "./runtime": "./dist/runtime.js",
+    "./vite": "./dist/vite.js",
+    "./esbuild": "./dist/esbuild.js",
+    "./next": "./dist/next.js",
+    "./webpack": "./dist/hosts.js",
+    "./turbopack": "./dist/hosts.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@nyayo/core": "workspace:*",
+    "protobufjs": "8.8.1"
+  },
+  "typescript": {
+    "contentMapper": {
+      "compilerOptions": [],
+      "exec": [
+        "node",
+        "dist/server.js"
+      ],
+      "extensions": [
+        ".proto"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

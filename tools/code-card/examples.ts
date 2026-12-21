@@ -17,6 +17,21 @@ ${gatewaySpend}
 const alert = is_over_budget(hour?.usd ?? 0, 500);`;
 
 export const examples = {
+  protobuf: {
+    file: "inference.proto",
+    language: "proto",
+    source: `syntax = "proto3";
+
+message InferenceRequest {
+  string model = 1;
+  uint32 max_tokens = 2;
+}`,
+    usage: `import { InferenceRequest } from "./inference.proto";
+
+const input = { model: "reviewer", maxTokens: 4096 };
+const bytes = InferenceRequest.encode(input);`,
+    hover: "const bytes: Uint8Array",
+  },
   python: {
     file: "retrieval.py",
     language: "python",

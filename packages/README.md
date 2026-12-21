@@ -13,6 +13,7 @@ Add its package name to `contentMappers` in [tsconfig.json](../test/fixtures/lan
 | [`@nyayo/go`](go)                 | `.go`                                         | Exported functions                                 | Go 1.18 or later                       |
 | [`@nyayo/graphql`](graphql)       | `.graphql`, `.gql`                            | Typed documents, variables and results             | A local `schema.graphql`               |
 | [`@nyayo/markdown`](markdown)     | `.md`, `.markdown`                            | Body text and typed YAML frontmatter               | No extra tools                         |
+| [`@nyayo/protobuf`](protobuf)     | `.proto`                                      | Typed message codecs                               | No extra tools                         |
 | [`@nyayo/python`](python)         | `.py`                                         | Async calls with typed arguments and results       | Node.js and `python3`                  |
 | [`@nyayo/yaml`](yaml)             | `.yaml`, `.yml`                               | Read-only literal values                           | No extra tools                         |
 | [`@nyayo/lua`](lua)               | [`.lua`](../test/fixtures/languages/math.lua) | Global functions and functions in a returned table | Includes a Lua runtime                 |

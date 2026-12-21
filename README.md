@@ -46,6 +46,7 @@ const alert = is_over_budget(hour?.usd ?? 0, 500);
 | [`@nyayo/lua`](packages/lua)               | Call Lua functions or import script text     |
 | [`@nyayo/markdown`](packages/markdown)     | Import Markdown and typed frontmatter        |
 | [`@nyayo/ocaml`](packages/ocaml)           | Call OCaml functions                         |
+| [`@nyayo/protobuf`](packages/protobuf)     | Encode and decode Protocol Buffers           |
 | [`@nyayo/python`](packages/python)         | Call annotated Python functions              |
 | [`@nyayo/rust`](packages/rust)             | Call Rust functions                          |
 | [`@nyayo/sql`](packages/sql)               | Run typed PostgreSQL queries                 |

@@ -19,6 +19,7 @@ test("an isolated project can use the packed workspace packages", (context) => {
     "go",
     "graphql",
     "markdown",
+    "protobuf",
     "python",
     "yaml",
     "sql",
