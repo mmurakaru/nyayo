@@ -1,8 +1,13 @@
 {
   "name": "@nyayo/csv",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Import CSV rows with typed column names.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mmurakaru/nyayo.git",
+    "directory": "packages/csv"
+  },
   "files": [
     "dist",
     "assets"

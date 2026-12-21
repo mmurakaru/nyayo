@@ -13,6 +13,7 @@
     "typecheck": "pnpm build && tsc -p tsconfig.json"
   },
   "devDependencies": {
+    "@changesets/cli": "3.2.0",
     "@clickhouse/client": "1.26.0",
     "@electric-sql/pglite": "0.6.3",
     "@expo-google-fonts/jetbrains-mono": "0.4.1",

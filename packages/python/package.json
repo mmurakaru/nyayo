@@ -1,8 +1,13 @@
 {
   "name": "@nyayo/python",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Call annotated Python functions from TypeScript.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mmurakaru/nyayo.git",
+    "directory": "packages/python"
+  },
   "files": [
     "dist",
     "assets",

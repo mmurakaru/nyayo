@@ -1,8 +1,13 @@
 {
   "name": "@nyayo/toml",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "TOML imports with literal types for TypeScript, Node.js, Bun and bundlers.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mmurakaru/nyayo.git",
+    "directory": "packages/toml"
+  },
   "files": [
     "dist",
     "assets"

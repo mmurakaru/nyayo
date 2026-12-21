@@ -1,8 +1,13 @@
 {
   "name": "@nyayo/clickhouse",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Typed ClickHouse queries with native query parameters for TypeScript.",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mmurakaru/nyayo.git",
+    "directory": "packages/clickhouse"
+  },
   "files": [
     "dist",
     "assets"

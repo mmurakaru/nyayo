@@ -1,0 +1,9 @@
+{
+  "baseBranch": "main",
+  "access": "public",
+  "commit": false,
+  "format": "oxfmt",
+  "fixed": [],
+  "linked": [],
+  "updateInternalDependencies": "patch"
+}
