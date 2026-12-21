@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { readdirSync, writeFileSync } from "node:fs";
+import { copyFileSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { test } from "node:test";
 import { examples } from "../tools/code-card/examples.ts";
@@ -30,6 +30,8 @@ test("an isolated project can use the packed workspace packages", (context) => {
     "zig",
     "rex",
   ];
+
+  assert.equal(archives.length, names.length);
   const dependencies = Object.fromEntries(
     names.map((name) => {
       const file = archives.find((archive) => archive.startsWith(`nyayo-${name}-`));
@@ -49,6 +51,7 @@ test("an isolated project can use the packed workspace packages", (context) => {
   run(directory, "pnpm", "install", "--offline", "--ignore-scripts");
   verifyLanguagePackages(directory);
   verifyContentPackages(directory);
+  verifyBinaryPackages(directory);
   configureCompiler(directory, "@nyayo/toml");
 
   const settings = join(directory, "settings.toml");
@@ -80,6 +83,16 @@ test("an isolated project can use the packed workspace packages", (context) => {
     /settings\.toml\(2,5\): error toml1: Invalid TOML document/,
   );
   assert.match(failure(directory, "node", ...preload), /settings\.toml:2:5: Invalid TOML document/);
+
+  const destination = process.env["NYAYO_ARCHIVES"];
+
+  if (destination) {
+    mkdirSync(destination, { recursive: true });
+
+    for (const archive of archives) {
+      copyFileSync(join(directory, archive), join(destination, archive));
+    }
+  }
 });
 
 function verifyLanguagePackages(directory: string): void {
@@ -142,4 +155,19 @@ function verifyContentPackages(directory: string): void {
     "Document",
     hasPython ? [0.9] : null,
   ]);
+}
+
+function verifyBinaryPackages(directory: string): void {
+  writeFileSync(join(directory, examples.go.file), examples.go.source);
+  writeFileSync(join(directory, examples.protobuf.file), examples.protobuf.source);
+  writeFileSync(
+    join(directory, "wire.mjs"),
+    examples.protobuf.usage + "\nconsole.log(InferenceRequest.decode(bytes).maxTokens);",
+  );
+  assert.equal(run(directory, "node", "--import", "@nyayo/protobuf/register", "wire.mjs"), "4096");
+
+  if (missing("go")) return;
+
+  writeFileSync(join(directory, "compact.mjs"), examples.go.usage + "\nconsole.log(compact);");
+  assert.equal(run(directory, "node", "--import", "@nyayo/go/register", "compact.mjs"), "true");
 }

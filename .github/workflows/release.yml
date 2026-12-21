@@ -1,0 +1,59 @@
+name: npm release
+
+on:
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: Publish unpublished versions to npm
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency: npm-release
+
+jobs:
+  verify:
+    if: github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+
+  publish:
+    needs: verify
+    if: inputs.publish && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      id-token: write
+      contents: read
+    steps:
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce
+        with:
+          node-version: "24"
+          package-manager-cache: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: npm-packages
+      - name: Publish tested archives
+        shell: bash
+        run: |
+          set -euo pipefail
+          for archive in ./nyayo-*.tgz; do
+            manifest=$(tar -xOf "$archive" package/package.json)
+            name=$(jq -er '.name | select(startswith("@nyayo/"))' <<< "$manifest")
+            version=$(jq -er .version <<< "$manifest")
+            url="https://registry.npmjs.org/${name/\//%2F}/$version"
+            status=$(curl --silent --show-error --max-time 20 --output /dev/null --write-out '%{http_code}' "$url")
+            case "$status" in
+              200) echo "Skipping $name@$version"; continue ;;
+              404) ;;
+              *) echo "Registry returned HTTP $status for $name@$version"; exit 1 ;;
+            esac
+
+            tag=latest
+            if [[ "$version" == *-* ]]; then tag=next; fi
+            npm publish "$archive" --access public --ignore-scripts --tag "$tag"
+            published=$(curl -fsS --max-time 20 --retry 8 --retry-all-errors "$url" | jq -er .dist.integrity)
+            expected="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
+            test "$published" = "$expected"
+          done
