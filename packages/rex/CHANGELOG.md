@@ -1,5 +1,11 @@
 # @nyayo/rex
 
+## 0.2.0
+
+### Minor Changes
+
+- 8ebd8f5: Infer the nullable session list for Lua scripts that directly return the Rex session list call.
+
 ## 0.1.1
 
 ### Patch Changes
