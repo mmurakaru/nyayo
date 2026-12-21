@@ -1,0 +1,45 @@
+{
+  "name": "@nyayo/csv",
+  "version": "0.0.0",
+  "description": "Import CSV rows with typed column names.",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "type": "module",
+  "exports": {
+    "./register": "./dist/register.js",
+    "./vite": "./dist/vite.js",
+    "./esbuild": "./dist/esbuild.js",
+    "./webpack": "./dist/hosts.js",
+    "./turbopack": "./dist/hosts.js",
+    "./next": "./dist/next.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@nyayo/core": "workspace:*",
+    "csv-parse": "7.0.3"
+  },
+  "typescript": {
+    "contentMapper": {
+      "compilerOptions": [],
+      "exec": [
+        "node",
+        "dist/server.js"
+      ],
+      "extensions": [
+        ".csv"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

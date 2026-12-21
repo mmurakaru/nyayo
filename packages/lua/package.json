@@ -1,0 +1,47 @@
+{
+  "name": "@nyayo/lua",
+  "version": "0.0.0",
+  "description": "Import typed Lua functions in Node.js.",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "type": "module",
+  "exports": {
+    "./register": "./dist/register.js",
+    "./runtime": "./dist/runtime.js",
+    "./vite": "./dist/vite.js",
+    "./esbuild": "./dist/esbuild.js",
+    "./next": "./dist/next.js",
+    "./webpack": "./dist/hosts.js",
+    "./turbopack": "./dist/hosts.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@lumis-sh/wasm-lua": "0.26.5",
+    "@nyayo/core": "workspace:*",
+    "wasmoon": "1.16.0"
+  },
+  "typescript": {
+    "contentMapper": {
+      "compilerOptions": [],
+      "exec": [
+        "node",
+        "dist/server.js"
+      ],
+      "extensions": [
+        ".lua"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

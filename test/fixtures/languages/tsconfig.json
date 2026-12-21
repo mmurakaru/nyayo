@@ -1,0 +1,10 @@
+{
+  "extends": "../../../tsconfig.base.json",
+  "contentMappers": [
+    { "package": "@nyayo/lua" },
+    { "package": "@nyayo/ocaml" },
+    { "package": "@nyayo/rust" },
+    { "package": "@nyayo/zig" }
+  ],
+  "files": ["main.ts"]
+}

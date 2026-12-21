@@ -1,0 +1,28 @@
+{
+  "name": "@nyayo/rex",
+  "version": "0.0.0",
+  "description": "Run imported Lua scripts in a Rex pane from Node.js.",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./dist/rex.js",
+    "./register": "./dist/register.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@nyayo/lua": "workspace:*"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

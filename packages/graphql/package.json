@@ -1,0 +1,49 @@
+{
+  "name": "@nyayo/graphql",
+  "version": "0.0.0",
+  "description": "Import schema-checked GraphQL operations with typed variables and results.",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "type": "module",
+  "exports": {
+    "./register": "./dist/register.js",
+    "./vite": "./dist/vite.js",
+    "./esbuild": "./dist/esbuild.js",
+    "./webpack": "./dist/hosts.js",
+    "./turbopack": "./dist/hosts.js",
+    "./next": "./dist/next.js",
+    ".": "./dist/document.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@graphql-codegen/typescript-operations": "7.0.5",
+    "@graphql-typed-document-node/core": "3.3.0",
+    "@nyayo/core": "workspace:*",
+    "graphql": "17.1.0"
+  },
+  "typescript": {
+    "contentMapper": {
+      "compilerOptions": [],
+      "exec": [
+        "node",
+        "dist/server.js"
+      ],
+      "extensions": [
+        ".graphql",
+        ".gql"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

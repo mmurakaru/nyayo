@@ -1,0 +1,46 @@
+{
+  "name": "@nyayo/clickhouse",
+  "version": "0.0.0",
+  "description": "Typed ClickHouse queries with native query parameters for TypeScript.",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "type": "module",
+  "exports": {
+    "./register": "./dist/register.js",
+    "./runtime": "./dist/runtime.js",
+    "./vite": "./dist/vite.js",
+    "./esbuild": "./dist/esbuild.js",
+    "./webpack": "./dist/hosts.js",
+    "./turbopack": "./dist/hosts.js",
+    "./next": "./dist/next.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@clickhouse/parser": "0.3.0",
+    "@nyayo/core": "workspace:*"
+  },
+  "typescript": {
+    "contentMapper": {
+      "compilerOptions": [],
+      "exec": [
+        "node",
+        "dist/server.js"
+      ],
+      "extensions": [
+        ".chsql"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

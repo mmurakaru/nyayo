@@ -1,0 +1,46 @@
+{
+  "name": "@nyayo/sql",
+  "version": "0.0.0",
+  "description": "Typed PostgreSQL queries with named parameters for TypeScript.",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "type": "module",
+  "exports": {
+    "./register": "./dist/register.js",
+    "./runtime": "./dist/runtime.js",
+    "./vite": "./dist/vite.js",
+    "./esbuild": "./dist/esbuild.js",
+    "./webpack": "./dist/hosts.js",
+    "./turbopack": "./dist/hosts.js",
+    "./next": "./dist/next.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@nyayo/core": "workspace:*",
+    "libpg-query": "18.3.0"
+  },
+  "typescript": {
+    "contentMapper": {
+      "compilerOptions": [],
+      "exec": [
+        "node",
+        "dist/server.js"
+      ],
+      "extensions": [
+        ".sql"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

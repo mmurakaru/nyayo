@@ -1,0 +1,10 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "sortPackageJson": { "sortScripts": true },
+  "ignorePatterns": [
+    "pnpm-lock.yaml",
+    ".vscode/",
+    "demo/next/next-env.d.ts",
+    "demo/tanstack-start/src/routeTree.gen.ts"
+  ]
+}

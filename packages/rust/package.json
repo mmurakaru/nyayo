@@ -1,0 +1,47 @@
+{
+  "name": "@nyayo/rust",
+  "version": "0.0.0",
+  "description": "Import typed Rust functions in Node.js.",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "type": "module",
+  "exports": {
+    "./register": "./dist/register.js",
+    "./runtime": "./dist/runtime.js",
+    "./vite": "./dist/vite.js",
+    "./esbuild": "./dist/esbuild.js",
+    "./next": "./dist/next.js",
+    "./webpack": "./dist/hosts.js",
+    "./turbopack": "./dist/hosts.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@lumis-sh/wasm-rust": "0.26.7",
+    "@nyayo/core": "workspace:*",
+    "koffi": "3.5.1"
+  },
+  "typescript": {
+    "contentMapper": {
+      "compilerOptions": [],
+      "exec": [
+        "node",
+        "dist/server.js"
+      ],
+      "extensions": [
+        ".rs"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

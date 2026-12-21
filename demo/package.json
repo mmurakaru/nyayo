@@ -1,0 +1,32 @@
+{
+  "name": "demo",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:cloudflare-worker": "cd cloudflare-worker && vite build",
+    "build:next": "cd next && next build",
+    "build:tanstack-start": "cd tanstack-start && vite build",
+    "test": "vitest run --root vitest"
+  },
+  "dependencies": {
+    "@nyayo/toml": "workspace:*"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.65.0",
+    "@tanstack/react-router": "1.171.0",
+    "@tanstack/react-start": "1.170.1",
+    "@types/node": "^26.6.5",
+    "@types/react": "^19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "next": "^16.4.6",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "typescript": "^7.1.2",
+    "vite": "^8.3.5",
+    "vitest": "^5.0.5",
+    "wrangler": "4.152.0"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

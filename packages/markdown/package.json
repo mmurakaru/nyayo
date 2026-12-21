@@ -1,0 +1,46 @@
+{
+  "name": "@nyayo/markdown",
+  "version": "0.0.0",
+  "description": "Import Markdown with typed YAML frontmatter.",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "type": "module",
+  "exports": {
+    "./register": "./dist/register.js",
+    "./vite": "./dist/vite.js",
+    "./esbuild": "./dist/esbuild.js",
+    "./webpack": "./dist/hosts.js",
+    "./turbopack": "./dist/hosts.js",
+    "./next": "./dist/next.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@nyayo/core": "workspace:*",
+    "@nyayo/yaml": "workspace:*"
+  },
+  "typescript": {
+    "contentMapper": {
+      "compilerOptions": [],
+      "exec": [
+        "node",
+        "dist/server.js"
+      ],
+      "extensions": [
+        ".md",
+        ".markdown"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

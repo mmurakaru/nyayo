@@ -1,0 +1,40 @@
+{
+  "name": "@nyayo/core",
+  "version": "0.0.0",
+  "description": "Shared TypeScript content mapper runtime and host integrations.",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./dist/define.js",
+    "./hosts": "./dist/hosts.js",
+    "./run": "./dist/run.js",
+    "./server": "./dist/server.js",
+    "./register": "./dist/register.js",
+    "./vite": "./dist/vite.js",
+    "./esbuild": "./dist/esbuild.js",
+    "./webpack": "./dist/loader.js",
+    "./next": "./dist/next/config.js",
+    "./language": "./dist/language/index.js",
+    "./native": "./dist/language/native.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "postpack": "node -e \"require('node:fs').rmSync('dist/NOTICE.txt', {force:true})\"",
+    "prepack": "pnpm build && node -e \"require('node:fs').copyFileSync('../../NOTICE.txt', 'dist/NOTICE.txt')\""
+  },
+  "dependencies": {
+    "synckit": "0.12.3",
+    "vscode-jsonrpc": "10.0.2",
+    "web-tree-sitter": "0.27.3"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

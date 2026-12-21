@@ -1,0 +1,21 @@
+packages:
+  - "packages/*"
+  - "demo"
+
+allowBuilds:
+  esbuild: true
+  koffi: true
+  workerd: true
+
+minimumReleaseAgeExclude:
+  - "@shikijs/core@4.7.0"
+  - "@shikijs/engine-javascript@4.7.0"
+  - "@shikijs/engine-oniguruma@4.7.0"
+  - "@shikijs/langs@4.7.0"
+  - "@shikijs/primitive@4.7.0"
+  - "@shikijs/themes@4.7.0"
+  - "@shikijs/types@4.7.0"
+  - shiki@4.7.0
+
+patchedDependencies:
+  "@graphql-codegen/visitor-plugin-common@8.0.5": patches/graphql-codegen-imports.patch

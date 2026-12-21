@@ -1,0 +1,1 @@
+import "@nyayo/lua/register";

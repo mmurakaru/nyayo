@@ -1,0 +1,45 @@
+{
+  "name": "@nyayo/toml",
+  "version": "0.0.0",
+  "description": "TOML imports with literal types for TypeScript, Node.js, Bun and bundlers.",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "type": "module",
+  "exports": {
+    "./register": "./dist/register.js",
+    "./vite": "./dist/vite.js",
+    "./esbuild": "./dist/esbuild.js",
+    "./webpack": "./dist/hosts.js",
+    "./turbopack": "./dist/hosts.js",
+    "./next": "./dist/next.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@nyayo/core": "workspace:*",
+    "smol-toml": "1.9.1"
+  },
+  "typescript": {
+    "contentMapper": {
+      "compilerOptions": [],
+      "exec": [
+        "node",
+        "dist/server.js"
+      ],
+      "extensions": [
+        ".toml"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}
