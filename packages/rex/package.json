@@ -1,6 +1,6 @@
 {
   "name": "@nyayo/rex",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Run imported Lua scripts in a Rex pane from Node.js.",
   "license": "MIT",
   "repository": {
