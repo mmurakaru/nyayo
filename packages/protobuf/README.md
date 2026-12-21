@@ -14,7 +14,7 @@ npm install @nyayo/protobuf
 
 ## Use
 
-Register the mapper in `tsconfig.json`.
+Add the mapper to `tsconfig.json`.
 
 ```json
 {
@@ -22,21 +22,18 @@ Register the mapper in `tsconfig.json`.
 }
 ```
 
-```bash
-npx tsc --noEmit --runExternalCode
-node --import @nyayo/protobuf/register main.ts
-```
-
-Import top-level messages from a standalone schema.
-Each name exports a TypeScript type and a codec with `encode` and `decode` methods.
+Import `inference.proto` in `main.ts`.
 
 ```ts
 import { InferenceRequest } from "./inference.proto";
 
-const bytes = InferenceRequest.encode({ model: "reviewer", maxTokens: 4096 });
-const request = InferenceRequest.decode(bytes);
+const input = { model: "reviewer", maxTokens: 4096 };
+const bytes = InferenceRequest.encode(input);
 ```
 
-Use camelCase field names, numbers for enums and decimal strings for 64-bit integers.
-The mapper supports nested messages, maps and repeated fields.
-Schema imports and service clients are outside its scope.
+Each top-level message exports a TypeScript type and a [codec](https://github.com/mmurakaru/nyayo/blob/main/packages/README.md#protobuf).
+Use `InferenceRequest.decode(bytes)` to read the message.
+
+```bash
+node --import @nyayo/protobuf/register main.ts
+```

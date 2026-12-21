@@ -14,11 +14,7 @@ npm install @nyayo/csv
 
 ## Use
 
-Use a header row with unique, non-empty column names.
-Fields stay strings, so identifiers keep leading zeros.
-Quote fields that contain commas or line breaks.
-
-Register the mapper in `tsconfig.json`.
+Add the mapper to `tsconfig.json`.
 
 ```json
 {
@@ -26,7 +22,17 @@ Register the mapper in `tsconfig.json`.
 }
 ```
 
+Import `evals.csv` in `main.ts`.
+
+```ts
+import cases from "./evals.csv";
+
+const labels = cases.map((row) => row.expected);
+```
+
+Use unique, non-empty column names.
+Fields stay strings, so `001` keeps its leading zeros.
+
 ```bash
-npx tsc --noEmit --runExternalCode
 node --import @nyayo/csv/register main.ts
 ```

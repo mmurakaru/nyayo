@@ -14,11 +14,7 @@ npm install @nyayo/markdown
 
 ## Use
 
-Import the body as the default export and `frontmatter` as a named export.
-Start the file with a YAML mapping between `---` lines.
-Without frontmatter, the body contains the full file and `frontmatter` is an empty object.
-
-Register the mapper in `tsconfig.json`.
+Add the mapper to `tsconfig.json`.
 
 ```json
 {
@@ -26,7 +22,18 @@ Register the mapper in `tsconfig.json`.
 }
 ```
 
+Import `review.md` in `main.ts`.
+
+```ts
+import prompt, { frontmatter } from "./review.md";
+
+const request = { prompt, ...frontmatter };
+const role = request.role;
+```
+
+Put YAML between `---` lines at the start of the file.
+Without frontmatter, the default export contains the full file and `frontmatter` is empty.
+
 ```bash
-npx tsc --noEmit --runExternalCode
 node --import @nyayo/markdown/register main.ts
 ```

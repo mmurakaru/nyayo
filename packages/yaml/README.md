@@ -14,11 +14,7 @@ npm install @nyayo/yaml
 
 ## Use
 
-Import one YAML document per file.
-The default export preserves nested mappings, lists and scalar literals.
-Quote integers outside the safe JavaScript range.
-
-Register the mapper in `tsconfig.json`.
+Add the mapper to `tsconfig.json`.
 
 ```json
 {
@@ -26,7 +22,17 @@ Register the mapper in `tsconfig.json`.
 }
 ```
 
+Import `agent.yaml` in `main.ts`.
+
+```ts
+import config from "./agent.yaml";
+
+const tools = config.agent.tools;
+```
+
+Use one YAML document per file.
+Quote integers outside the safe JavaScript range.
+
 ```bash
-npx tsc --noEmit --runExternalCode
 node --import @nyayo/yaml/register main.ts
 ```

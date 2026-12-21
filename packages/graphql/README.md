@@ -9,31 +9,14 @@
 ## Install
 
 ```bash
-npm install @nyayo/graphql
+npm install @nyayo/graphql @urql/core
 ```
+
+Save [the trace schema](https://github.com/mmurakaru/nyayo/blob/main/packages/README.md#graphql) as `schema.graphql` beside `trace.graphql`.
 
 ## Use
 
-Put one named operation and its fragments in each file.
-Save the schema as `schema.graphql` in the same directory.
-For the example above, install `@urql/core` and set `GRAPHQL_URL` to your endpoint.
-Use this schema for the trace query.
-
-```graphql
-type Query {
-  trace(id: ID!): Trace
-}
-
-type Trace {
-  tokens: Int!
-}
-```
-
-The default export is a `TypedDocumentNode`.
-Use `ResultOf` and `VariablesOf` from `@nyayo/graphql` to extract its types.
-Rebuild after schema changes.
-
-Register the mapper in `tsconfig.json`.
+Add the mapper to `tsconfig.json`.
 
 ```json
 {
@@ -41,7 +24,21 @@ Register the mapper in `tsconfig.json`.
 }
 ```
 
+Set `GRAPHQL_URL` to your endpoint and query a trace in `main.ts`.
+
+```ts
+import { Client, fetchExchange } from "@urql/core";
+import trace from "./trace.graphql";
+
+const url = process.env.GRAPHQL_URL!;
+const client = new Client({ url, exchanges: [fetchExchange] });
+const { data } = await client.query(trace, { id: "run-42" });
+const tokens = data?.trace?.tokens;
+```
+
+The default export is a `TypedDocumentNode`.
+Use `VariablesOf<typeof trace>` and `ResultOf<typeof trace>` from `@nyayo/graphql` for its types.
+
 ```bash
-npx tsc --noEmit --runExternalCode
 node --import @nyayo/graphql/register main.ts
 ```

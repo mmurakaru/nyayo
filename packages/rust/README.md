@@ -6,12 +6,17 @@
   <img src="assets/code-light.png" alt="Rust checks whether the hourly spend rate would exceed the daily budget. TypeScript infers a boolean." width="100%">
 </picture>
 
+## Install
+
+```bash
+npm install @nyayo/rust
+```
+
+The first call compiles the module with `rustc`.
+
 ## Use
 
-Use standalone files with `pub fn` and scalar `i32`, `u32`, `f64` or `bool` parameters and results.
-The first call runs `rustc` and loads a native library.
-
-Register the mapper in `tsconfig.json`.
+Add the mapper to `tsconfig.json`.
 
 ```json
 {
@@ -19,7 +24,16 @@ Register the mapper in `tsconfig.json`.
 }
 ```
 
+Import `budget.rs` in `main.ts`.
+
+```ts
+import { is_over_budget } from "./budget.rs";
+
+const alert = is_over_budget(24.5, 500);
+```
+
+Use `pub fn` with `i32`, `u32`, `f64` or `bool` values.
+
 ```bash
-pnpm exec tsc --noEmit --runExternalCode
 node --import @nyayo/rust/register main.ts
 ```

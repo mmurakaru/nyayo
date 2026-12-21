@@ -12,9 +12,11 @@
 npm install @nyayo/go
 ```
 
+Install Go 1.18 or later.
+
 ## Use
 
-Install Go 1.18 or later and register the mapper in `tsconfig.json`.
+Add the mapper to `tsconfig.json`.
 
 ```json
 {
@@ -22,16 +24,17 @@ Install Go 1.18 or later and register the mapper in `tsconfig.json`.
 }
 ```
 
-```bash
-npx tsc --noEmit --runExternalCode
-node --import @nyayo/go/register main.ts
+Import `context.go` in `main.ts`.
+
+```ts
+import { ShouldCompact } from "./context.go";
+
+const compact = ShouldCompact(118_000, 128_000);
 ```
 
 Use a standalone file with standard library imports and no `main` function.
-Export functions with positional arguments and one result.
-Supported types are `int`, `int32`, `uint32`, `float64` and `bool`.
-Keep `int` inputs in the signed 32-bit range.
+Each call runs in a new process.
 
-The first call compiles the file.
-Each call runs the executable in a fresh process.
-Only call code you trust.
+```bash
+node --import @nyayo/go/register main.ts
+```

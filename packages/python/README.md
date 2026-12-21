@@ -12,19 +12,11 @@
 npm install @nyayo/python
 ```
 
+Use Python 3.10 or later with `python3` on your path.
+
 ## Use
 
-Use Python 3.10 or later with `python3` on your path.
-Annotate each public top-level function and its return value.
-Use positional parameters, optional trailing defaults, and `int`, `float`, `bool`, `str`, `None`, lists, string-keyed dictionaries or unions.
-Prefix private helpers with `_`.
-
-Type checking reads the syntax tree.
-Each call starts a fresh Python process and returns a promise.
-Use standalone modules and keep `@nyayo/python` external in server bundles.
-Only call Python code you trust.
-
-Register the mapper in `tsconfig.json`.
+Add the mapper to `tsconfig.json`.
 
 ```json
 {
@@ -32,7 +24,17 @@ Register the mapper in `tsconfig.json`.
 }
 ```
 
+Import `retrieval.py` in `main.ts`.
+
+```ts
+import { top_scores } from "./retrieval.py";
+
+const scores = await top_scores([0.71, 0.96, 0.83], 2);
+```
+
+Annotate each public function with [supported types](https://github.com/mmurakaru/nyayo/blob/main/packages/README.md#language-runtimes).
+Each call starts a Python process and returns a promise.
+
 ```bash
-npx tsc --noEmit --runExternalCode
 node --import @nyayo/python/register main.ts
 ```

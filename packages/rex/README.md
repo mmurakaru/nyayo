@@ -6,8 +6,36 @@
   <img src="assets/code-light.png" alt="TypeScript runs a Lua script from a review agent pane to list Rex sessions. The result has type ScriptValue." width="100%">
 </picture>
 
+## Install
+
+```bash
+npm install @nyayo/rex @nyayo/lua
+```
+
+Install the [Rex CLI](https://www.superlogical.com/rex/docs/automate/lua-scripts).
+
 ## Use
 
-Install the Rex CLI and select an explicit session and block.
-Register `@nyayo/lua` in your TypeScript content mappers.
-Preload `@nyayo/rex/register` to import the script as text.
+Add the Lua mapper to `tsconfig.json`.
+
+```json
+{
+  "contentMappers": [{ "package": "@nyayo/lua" }]
+}
+```
+
+Use the session and block IDs of your target pane in `main.ts`.
+
+```ts
+import { runScript } from "@nyayo/rex";
+import { source } from "./sessions.lua";
+
+const agent = { session: "review", block: "agent" };
+const sessions = await runScript(source, agent);
+```
+
+The Rex preload reads the Lua source without executing it locally.
+
+```bash
+node --import @nyayo/rex/register main.ts
+```

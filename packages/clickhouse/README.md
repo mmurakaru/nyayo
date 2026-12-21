@@ -22,17 +22,7 @@ Add the mapper to `tsconfig.json`.
 }
 ```
 
-Write a query in `spend.chsql`.
-
-```sql
-SELECT toFloat64(ifNull(sum(charge_usd), 0)) AS usd
-FROM inference_calls
-WHERE key_id = {key:String}
-  AND finished_at >= now() - INTERVAL 1 HOUR
-```
-
-Call `run` for the first row or `null`.
-Call `all` for an array of rows.
+Import [`spend.chsql`](https://github.com/mmurakaru/nyayo/blob/main/packages/README.md#clickhouse) in `main.ts`.
 
 ```ts
 import { createClient } from "@clickhouse/client";
@@ -43,20 +33,9 @@ const hour = await spend.run(client, { key: "ops" });
 await client.close();
 ```
 
+`run` returns the first row or `null`.
+Use `all` for every row.
+
 ```bash
-npx tsc --noEmit --runExternalCode
 node --import @nyayo/clickhouse/register main.ts
 ```
-
-## Types
-
-Use one `SELECT` per file, list columns explicitly and give expressions an alias.
-The client sets the output format to `JSONEachRow` and sends parameter values separately.
-
-The mapper reads ClickHouse parameter types from the query.
-It supports strings, integers, floats, booleans, dates, UUIDs, IP addresses, identifiers, arrays and nullable values.
-Use strings for integers of 64 bits or more to preserve precision.
-
-Type checking needs no database connection.
-The mapper infers result types for typed parameters, `count()` and supported conversions such as `toFloat64`.
-Columns without a known type are `unknown`.

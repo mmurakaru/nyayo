@@ -6,13 +6,15 @@
   <img src="assets/code-light.png" alt="Lua selects compact when the token budget falls below the reserve. The result has type LuaValue." width="100%">
 </picture>
 
+## Install
+
+```bash
+npm install @nyayo/lua
+```
+
 ## Use
 
-Use global functions or functions in a returned table.
-Calls return promises and accept scalar values.
-Import `{ source }` to read the script without running it.
-
-Register the mapper in `tsconfig.json`.
+Add the mapper to `tsconfig.json`.
 
 ```json
 {
@@ -20,7 +22,17 @@ Register the mapper in `tsconfig.json`.
 }
 ```
 
+Import `policy.lua` in `main.ts`.
+
+```ts
+import { nextStep } from "./policy.lua";
+
+const action = await nextStep(3000, 4096);
+```
+
+Lua calls return promises.
+Import `{ source }` to read the script without running it.
+
 ```bash
-pnpm exec tsc --noEmit --runExternalCode
 node --import @nyayo/lua/register main.ts
 ```
