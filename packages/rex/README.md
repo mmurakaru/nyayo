@@ -3,7 +3,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/code-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/code-light.png">
-  <img src="assets/code-light.png" alt="TypeScript runs a Lua script from a review agent pane to list Rex sessions. TypeScript infers Session[] for the list." width="100%">
+  <img src="assets/code-light.png" alt="TypeScript runs a Lua script from a review agent pane to list Rex sessions. The list has type Session[]." width="100%">
 </picture>
 
 ## Install
@@ -24,12 +24,6 @@ Add the Lua mapper to `tsconfig.json`.
 }
 ```
 
-Save this call in `sessions.lua`.
-
-```lua
-return rex.call("session.list")
-```
-
 Use the session and block IDs of your target pane in `main.ts`.
 
 ```ts
@@ -40,10 +34,6 @@ const agent = { session: "review", block: "agent" };
 const result = await runScript(source, agent);
 const sessions = result.sessions ?? [];
 ```
-
-TypeScript infers `Session[] | null` for `result.sessions` when the script matches the line above.
-Either quote style and an optional final newline work.
-Other scripts return `ScriptValue`.
 
 The Rex preload reads the Lua source without executing it locally.
 
