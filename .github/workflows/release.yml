@@ -38,6 +38,8 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          published_archives="$RUNNER_TEMP/published.tsv"
+          : > "$published_archives"
           for archive in ./nyayo-*.tgz; do
             manifest=$(tar -xOf "$archive" package/package.json)
             name=$(jq -er '.name | select(startswith("@nyayo/"))' <<< "$manifest")
@@ -53,7 +55,18 @@ jobs:
             tag=latest
             if [[ "$version" == *-* ]]; then tag=next; fi
             npm publish "$archive" --access public --ignore-scripts --tag "$tag"
-            published=$(curl -fsS --max-time 20 --retry 8 --retry-all-errors "$url" | jq -er .dist.integrity)
+            printf '%s\t%s\n' "$archive" "$url" >> "$published_archives"
+          done
+      - name: Verify published archives
+        if: always() && !cancelled()
+        shell: bash
+        run: |
+          set -euo pipefail
+          published_archives="$RUNNER_TEMP/published.tsv"
+          if [[ ! -s "$published_archives" ]]; then exit 0; fi
+          while IFS=$'\t' read -r archive url; do
+            echo "Verifying $archive"
+            published=$(curl -fsS --max-time 20 --retry 48 --retry-delay 10 --retry-all-errors "$url" | jq -er .dist.integrity)
             expected="sha512-$(openssl dgst -sha512 -binary "$archive" | openssl base64 -A)"
             test "$published" = "$expected"
-          done
+          done < "$published_archives"
