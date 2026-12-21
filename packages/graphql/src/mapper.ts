@@ -1,9 +1,19 @@
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { defineMapper, type Result } from "@nyayo/core";
-import { plugin } from "@graphql-codegen/typescript-operations";
+import { mergeOutputs, type CodegenPlugin } from "@graphql-codegen/plugin-helpers";
 import { buildSchema, GraphQLError, Kind, parse, validate } from "graphql";
 import manifest from "../package.json" with { type: "json" };
+
+const options = {
+  namingConvention: "keep",
+  omitOperationSuffix: true,
+  typesPrefix: "Operation_",
+  defaultScalarType: "unknown",
+  enumType: "string-literal",
+} as const;
+
+const pluginUrl = import.meta.resolve("@graphql-codegen/typescript-operations");
 
 export default defineMapper({
   name: "graphql",
@@ -29,18 +39,12 @@ export default defineMapper({
 
       if (problems.length) return failure(problems);
 
-      const generated = await plugin(schema, [{ document, location: path }], {
-        namingConvention: "keep",
-        omitOperationSuffix: true,
-        typesPrefix: "Operation_",
-        defaultScalarType: "unknown",
-        enumType: "string-literal",
-      });
-      const types = generated.content;
+      const { plugin }: CodegenPlugin<typeof options> = await import(pluginUrl);
+      const generated = await plugin(schema, [{ document, location: path }], options);
       const data = JSON.stringify(parse(source, { noLocation: true }));
       const code = [
         'import type { TypedDocumentNode } from "@nyayo/graphql";',
-        types,
+        mergeOutputs([generated]),
         `const document = ${data} as TypedDocumentNode<Operation_${name}, Operation_${name}Variables>;`,
         "export default document;",
       ].join("\n");

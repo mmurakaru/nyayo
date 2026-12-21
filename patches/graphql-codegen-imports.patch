@@ -1,9 +1,0 @@
-diff --git a/typings/imports.d.ts b/typings/imports.d.ts
---- a/typings/imports.d.ts
-+++ b/typings/imports.d.ts
-@@ -1,4 +1,4 @@
--import type { ParsedEnumValuesMap } from './types';
-+import type { ParsedEnumValuesMap } from './types.js';
- export type ImportDeclaration<T = string> = {
-     outputPath: string;
-     importSource: ImportSource<T>;

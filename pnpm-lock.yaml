@@ -181,9 +181,6 @@ settings:
   autoInstallPeers: true
   excludeLinksFromLockfile: false
 
-patchedDependencies:
-  '@graphql-codegen/visitor-plugin-common@8.0.5': 2e069d15d1d1863571c44de42c875da3a6c880e901efd8f91427edb39e649251
-
 importers:
 
   .:
@@ -384,6 +381,9 @@ importers:
 
   packages/graphql:
     dependencies:
+      '@graphql-codegen/plugin-helpers':
+        specifier: 8.0.0
+        version: 8.0.0(graphql@17.1.0)
       '@graphql-codegen/typescript-operations':
         specifier: 7.0.5
         version: 7.0.5(graphql@17.1.0)
@@ -4152,12 +4152,12 @@ snapshots:
     dependencies:
       '@graphql-codegen/plugin-helpers': 8.0.0(graphql@17.1.0)
       '@graphql-codegen/schema-ast': 7.0.0(graphql@17.1.0)
-      '@graphql-codegen/visitor-plugin-common': 8.0.5(patch_hash=2e069d15d1d1863571c44de42c875da3a6c880e901efd8f91427edb39e649251)(graphql@17.1.0)
+      '@graphql-codegen/visitor-plugin-common': 8.0.5(graphql@17.1.0)
       auto-bind: 5.0.1
       graphql: 17.1.0
       tslib: 2.9.1
 
-  '@graphql-codegen/visitor-plugin-common@8.0.5(patch_hash=2e069d15d1d1863571c44de42c875da3a6c880e901efd8f91427edb39e649251)(graphql@17.1.0)':
+  '@graphql-codegen/visitor-plugin-common@8.0.5(graphql@17.1.0)':
     dependencies:
       '@graphql-codegen/plugin-helpers': 8.0.0(graphql@17.1.0)
       '@graphql-tools/optimize': 3.0.0(graphql@17.1.0)

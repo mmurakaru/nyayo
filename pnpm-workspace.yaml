@@ -16,6 +16,3 @@ minimumReleaseAgeExclude:
   - "@shikijs/themes@4.7.0"
   - "@shikijs/types@4.7.0"
   - shiki@4.7.0
-
-patchedDependencies:
-  "@graphql-codegen/visitor-plugin-common@8.0.5": patches/graphql-codegen-imports.patch

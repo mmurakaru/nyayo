@@ -30,6 +30,7 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
+    "@graphql-codegen/plugin-helpers": "8.0.0",
     "@graphql-codegen/typescript-operations": "7.0.5",
     "@graphql-typed-document-node/core": "3.3.0",
     "@nyayo/core": "workspace:*",
