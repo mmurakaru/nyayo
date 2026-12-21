@@ -7,6 +7,10 @@ on:
         description: Publish unpublished versions to npm
         type: boolean
         default: false
+      version:
+        description: Limit publishing to this exact package version
+        type: string
+        default: ""
 
 permissions:
   contents: read
@@ -35,6 +39,8 @@ jobs:
         with:
           name: npm-packages
       - name: Publish tested archives
+        env:
+          RELEASE_VERSION: ${{ inputs.version }}
         shell: bash
         run: |
           set -euo pipefail
@@ -44,6 +50,10 @@ jobs:
             manifest=$(tar -xOf "$archive" package/package.json)
             name=$(jq -er '.name | select(startswith("@nyayo/"))' <<< "$manifest")
             version=$(jq -er .version <<< "$manifest")
+            if [[ -n "$RELEASE_VERSION" && "$version" != "$RELEASE_VERSION" ]]; then
+              echo "Skipping $name@$version"
+              continue
+            fi
             url="https://registry.npmjs.org/${name/\//%2F}/$version"
             status=$(curl --silent --show-error --max-time 20 --output /dev/null --write-out '%{http_code}' "$url")
             case "$status" in
