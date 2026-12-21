@@ -1,6 +1,6 @@
 {
   "name": "@nyayo/clickhouse",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Typed ClickHouse queries with native query parameters for TypeScript.",
   "license": "MIT",
   "repository": {

@@ -1,6 +1,6 @@
 {
   "name": "@nyayo/core",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Shared TypeScript content mapper runtime and host integrations.",
   "license": "MIT",
   "repository": {

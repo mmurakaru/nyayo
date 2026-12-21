@@ -1,6 +1,6 @@
 {
   "name": "@nyayo/yaml",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Import YAML with literal types.",
   "license": "MIT",
   "repository": {

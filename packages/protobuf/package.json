@@ -1,6 +1,6 @@
 {
   "name": "@nyayo/protobuf",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Encode and decode typed Protocol Buffer messages.",
   "license": "MIT",
   "repository": {

@@ -1,6 +1,6 @@
 {
   "name": "@nyayo/graphql",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Import schema-checked GraphQL operations with typed variables and results.",
   "license": "MIT",
   "repository": {
