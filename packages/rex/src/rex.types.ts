@@ -11,3 +11,11 @@ export type ScriptOptions = {
   block: string;
   args?: { [key: string]: ScriptValue };
 };
+
+export type Session = {
+  session_id: string;
+  label: string;
+};
+
+export type SessionListScript =
+  `return rex.call(${'"session.list"' | "'session.list'"})${"" | "\n" | "\r\n"}`;
