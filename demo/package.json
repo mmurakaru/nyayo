@@ -12,7 +12,7 @@
     "@nyayo/toml": "workspace:*"
   },
   "devDependencies": {
-    "@cloudflare/vite-plugin": "1.65.0",
+    "@cloudflare/vite-plugin": "1.72.2",
     "@tanstack/react-router": "1.171.0",
     "@tanstack/react-start": "1.170.1",
     "@types/node": "^26.6.5",
