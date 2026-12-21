@@ -1,0 +1,46 @@
+{
+  "name": "@nyayo/go",
+  "version": "0.0.0",
+  "description": "Call exported Go functions from TypeScript.",
+  "license": "MIT",
+  "files": [
+    "dist",
+    "assets"
+  ],
+  "type": "module",
+  "exports": {
+    "./register": "./dist/register.js",
+    "./runtime": "./dist/runtime.js",
+    "./vite": "./dist/vite.js",
+    "./esbuild": "./dist/esbuild.js",
+    "./next": "./dist/next.js",
+    "./webpack": "./dist/hosts.js",
+    "./turbopack": "./dist/hosts.js"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "prepack": "pnpm build"
+  },
+  "dependencies": {
+    "@lumis-sh/wasm-go": "0.26.6",
+    "@nyayo/core": "workspace:*"
+  },
+  "typescript": {
+    "contentMapper": {
+      "compilerOptions": [],
+      "exec": [
+        "node",
+        "dist/server.js"
+      ],
+      "extensions": [
+        ".go"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

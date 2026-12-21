@@ -19,6 +19,7 @@
     "@nyayo/clickhouse": "workspace:*",
     "@nyayo/core": "workspace:*",
     "@nyayo/csv": "workspace:*",
+    "@nyayo/go": "workspace:*",
     "@nyayo/graphql": "workspace:*",
     "@nyayo/lua": "workspace:*",
     "@nyayo/markdown": "workspace:*",

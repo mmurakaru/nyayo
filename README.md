@@ -41,6 +41,7 @@ const alert = is_over_budget(hour?.usd ?? 0, 500);
 | [`@nyayo/core`](packages/core)             | Create content mappers and host integrations |
 | [`@nyayo/clickhouse`](packages/clickhouse) | Run typed ClickHouse queries                 |
 | [`@nyayo/csv`](packages/csv)               | Import CSV rows with typed columns           |
+| [`@nyayo/go`](packages/go)                 | Call exported Go functions                   |
 | [`@nyayo/graphql`](packages/graphql)       | Import typed GraphQL operations              |
 | [`@nyayo/lua`](packages/lua)               | Call Lua functions or import script text     |
 | [`@nyayo/markdown`](packages/markdown)     | Import Markdown and typed frontmatter        |

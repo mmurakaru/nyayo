@@ -64,6 +64,19 @@ const role = request.role;`,
 const labels = cases.map(row => row.expected);`,
     hover: "const labels: string[]",
   },
+  go: {
+    file: "context.go",
+    language: "go",
+    source: `package context
+
+func ShouldCompact(used, limit int) bool {
+    return used >= limit*9/10
+}`,
+    usage: `import { ShouldCompact } from "./context.go";
+
+const compact = ShouldCompact(118_000, 128_000);`,
+    hover: "const compact: boolean",
+  },
   graphql: {
     file: "trace.graphql",
     language: "graphql",

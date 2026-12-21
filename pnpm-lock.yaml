@@ -206,6 +206,9 @@ importers:
       '@nyayo/csv':
         specifier: workspace:*
         version: link:packages/csv
+      '@nyayo/go':
+        specifier: workspace:*
+        version: link:packages/go
       '@nyayo/graphql':
         specifier: workspace:*
         version: link:packages/graphql
@@ -363,6 +366,15 @@ importers:
       csv-parse:
         specifier: 7.0.3
         version: 7.0.3
+
+  packages/go:
+    dependencies:
+      '@lumis-sh/wasm-go':
+        specifier: 0.26.6
+        version: 0.26.6
+      '@nyayo/core':
+        specifier: workspace:*
+        version: link:../core
 
   packages/graphql:
     dependencies:
@@ -1287,6 +1299,14 @@ packages:
     resolution: {integrity: sha512-bQum9wgEKRQKlMSRdbt2AMFO14SJLgOqKiJUdoQLwQXu1Qx9nbj8lAVezayDk68ZbSSI+CyXLQYp0PD2OI06yg==}
     cpu: [x64]
     os: [win32]
+
+  '@lumis-sh/wasm-go@0.26.6':
+    resolution: {integrity: sha512-9NDiEXQAeCb0kL93EjpqY+TuUFQbadR0GDOPQ73C6CNXMXbXMAtjeqA3YDqazDRmQVlstGuTb0rrOmh8q7Glmw==}
+    peerDependencies:
+      '@lumis-sh/lumis': '>=0.9.0'
+    peerDependenciesMeta:
+      '@lumis-sh/lumis':
+        optional: true
 
   '@lumis-sh/wasm-lua@0.26.5':
     resolution: {integrity: sha512-RHHmyzc/3yLVGEK/pJFAPeNjQ3+WKRBWnj1KX/0+NE8CrkbimzdQxNS5czbyLMQr+zR6owVPmELDAvDM9TIkww==}
@@ -4215,6 +4235,8 @@ snapshots:
 
   '@koromix/koffi-win32-x64@3.5.1':
     optional: true
+
+  '@lumis-sh/wasm-go@0.26.6': {}
 
   '@lumis-sh/wasm-lua@0.26.5': {}
 

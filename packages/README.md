@@ -10,6 +10,7 @@ Add its package name to `contentMappers` in [tsconfig.json](../test/fixtures/lan
 | [`@nyayo/sql`](sql)               | [`.sql`](sql)                                 | Parameterized PostgreSQL queries                   | Postgres.js at execution time          |
 | [`@nyayo/toml`](toml)             | [`.toml`](../demo/settings.toml)              | Default object with literal types                  | No extra tools                         |
 | [`@nyayo/csv`](csv)               | `.csv`                                        | Read-only rows with string fields                  | No extra tools                         |
+| [`@nyayo/go`](go)                 | `.go`                                         | Exported functions                                 | Go 1.18 or later                       |
 | [`@nyayo/graphql`](graphql)       | `.graphql`, `.gql`                            | Typed documents, variables and results             | A local `schema.graphql`               |
 | [`@nyayo/markdown`](markdown)     | `.md`, `.markdown`                            | Body text and typed YAML frontmatter               | No extra tools                         |
 | [`@nyayo/python`](python)         | `.py`                                         | Async calls with typed arguments and results       | Node.js and `python3`                  |

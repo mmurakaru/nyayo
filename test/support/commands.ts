@@ -10,7 +10,7 @@ export const compiler = join(root, "node_modules/typescript/bin/tsc");
 const { NODE_COMPAT: _, ...environment } = process.env;
 
 export function missing(command: string) {
-  const version = command === "zig" ? "version" : "--version";
+  const version = command === "zig" || command === "go" ? "version" : "--version";
 
   return spawnSync(command, [version]).status !== 0 && `${command} is not installed`;
 }
