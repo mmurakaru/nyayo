@@ -43,11 +43,11 @@
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "postgres": "4.3.0",
-    "rolldown": "1.5.0",
-    "rollup": "4.71.0",
+    "rolldown": "1.5.1",
+    "rollup": "4.71.1",
     "shiki": "4.7.0",
     "typescript": "^7.1.2",
-    "vite": "8.4.3",
+    "vite": "8.4.4",
     "webpack": "5.113.0"
   },
   "engines": {
