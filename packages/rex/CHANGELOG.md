@@ -1,5 +1,16 @@
 # @nyayo/rex
 
+## 0.3.0
+
+### Minor Changes
+
+- f6c8ee8: Call typed custom Rex block methods from TypeScript and import Lua block plugins.
+
+### Patch Changes
+
+- Updated dependencies [f6c8ee8]
+  - @nyayo/lua@0.1.2
+
 ## 0.2.0
 
 ### Minor Changes

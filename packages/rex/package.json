@@ -1,6 +1,6 @@
 {
   "name": "@nyayo/rex",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Run Lua scripts and call custom blocks in a Rex session.",
   "license": "MIT",
   "repository": {
