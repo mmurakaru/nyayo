@@ -441,6 +441,12 @@ importers:
 
   packages/rex:
     dependencies:
+      '@lumis-sh/wasm-lua':
+        specifier: 0.26.5
+        version: 0.26.5
+      '@nyayo/core':
+        specifier: workspace:*
+        version: link:../core
       '@nyayo/lua':
         specifier: workspace:*
         version: link:../lua

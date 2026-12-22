@@ -195,16 +195,26 @@ const action = await nextStep(3000, 4096);`,
     hover: "const action: LuaValue",
   },
   rex: {
-    file: "sessions.lua",
+    file: "notes.lua",
     language: "lua",
-    source: 'return rex.call("session.list")',
-    usage: `import { runScript } from "@nyayo/rex";
-import { source } from "./sessions.lua";
+    source: `local Notes = rex.block_type{
+  name = "demo.notes.list",
+  title = "Notes",
+}
 
-const agent = { session: "review", block: "agent" };
-const result = await runScript(source, agent);
-const sessions = result.sessions ?? [];`,
-    hover: "const sessions: Session[]",
+Notes.methods.add = {
+  args = { text = "string" },
+  run = function(_, args)
+    return { text = args.text }
+  end,
+}`,
+    usage: `import { block } from "@nyayo/rex";
+import notes from "./notes.lua";
+
+const pane = { session: "review", block: "notes" };
+const notesBlock = block(notes, pane);
+const added = await notesBlock.add({ text: "ship 1.1" });`,
+    hover: "const added: ScriptValue",
   },
   core: {
     file: "prompt.ts",
