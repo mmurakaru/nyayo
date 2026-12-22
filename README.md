@@ -53,6 +53,6 @@ const alert = is_over_budget(hour?.usd ?? 0, 500);
 | [`@nyayo/toml`](packages/toml)             | Import TOML with literal types               |
 | [`@nyayo/yaml`](packages/yaml)             | Import YAML with literal types               |
 | [`@nyayo/zig`](packages/zig)               | Call Zig functions                           |
-| [`@nyayo/rex`](packages/rex)               | Run Lua scripts in Rex sessions              |
+| [`@nyayo/rex`](packages/rex)               | Run Lua scripts and call Rex blocks          |
 
 [MIT](LICENSE)

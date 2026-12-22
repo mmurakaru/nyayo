@@ -1,7 +1,7 @@
 {
   "name": "@nyayo/rex",
   "version": "0.2.0",
-  "description": "Run imported Lua scripts in a Rex pane from Node.js.",
+  "description": "Run Lua scripts and call custom blocks in a Rex session.",
   "license": "MIT",
   "repository": {
     "type": "git",
@@ -15,7 +15,12 @@
   "type": "module",
   "exports": {
     ".": "./dist/rex.js",
-    "./register": "./dist/register.js"
+    "./register": "./dist/register.js",
+    "./vite": "./dist/vite.js",
+    "./esbuild": "./dist/esbuild.js",
+    "./next": "./dist/next.js",
+    "./webpack": "./dist/hosts.js",
+    "./turbopack": "./dist/hosts.js"
   },
   "publishConfig": {
     "access": "public"
@@ -25,7 +30,21 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
+    "@lumis-sh/wasm-lua": "0.26.5",
+    "@nyayo/core": "workspace:*",
     "@nyayo/lua": "workspace:*"
+  },
+  "typescript": {
+    "contentMapper": {
+      "compilerOptions": [],
+      "exec": [
+        "node",
+        "dist/server.js"
+      ],
+      "extensions": [
+        ".lua"
+      ]
+    }
   },
   "engines": {
     "node": ">=24"
