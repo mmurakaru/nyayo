@@ -35,20 +35,20 @@
     "@nyayo/zig": "workspace:*",
     "@oxlint/plugins": "1.98.0",
     "@resvg/resvg-js": "2.6.2",
-    "@types/emscripten": "1.39.10",
-    "@types/node": "^24.0.0",
+    "@types/emscripten": "1.41.6",
+    "@types/node": "^26.6.11",
     "@urql/core": "6.0.4",
     "esbuild": "0.28.2",
     "graphql": "17.1.0",
     "oxfmt": "0.83.0",
     "oxlint": "1.98.0",
     "postgres": "4.3.0",
-    "rolldown": "1.2.15",
-    "rollup": "4.65.0",
+    "rolldown": "1.5.0",
+    "rollup": "4.71.0",
     "shiki": "4.7.0",
     "typescript": "^7.1.2",
     "vite": "8.4.3",
-    "webpack": "5.112.2"
+    "webpack": "5.113.0"
   },
   "engines": {
     "node": ">=24"
