@@ -40,7 +40,7 @@ Preload both mappers for the [gateway example](../README.md#use).
 node --import @nyayo/clickhouse/register --import @nyayo/rust/register main.ts
 ```
 
-Use [Rex](rex) to run Lua scripts in a specific terminal pane.
+Use [Rex](rex) to run Lua scripts and call custom blocks in a session.
 
 ## Bundlers
 

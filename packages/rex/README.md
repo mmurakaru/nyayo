@@ -1,9 +1,9 @@
-@nyayo/rex - run Lua scripts in a Rex session.
+@nyayo/rex - run Lua scripts and call custom blocks in a Rex session.
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/code-dark.png">
   <source media="(prefers-color-scheme: light)" srcset="assets/code-light.png">
-  <img src="assets/code-light.png" alt="TypeScript runs a Lua script from a review agent pane to list Rex sessions. The list has type Session[]." width="100%">
+  <img src="assets/code-light.png" alt="TypeScript calls the add method on a Notes block imported from notes.lua. The result has type ScriptValue." width="100%">
 </picture>
 
 ## Install
@@ -16,26 +16,41 @@ Install the [Rex CLI](https://www.superlogical.com/rex/docs/automate/lua-scripts
 
 ## Use
 
-Add the Lua mapper to `tsconfig.json`.
+Add the Rex mapper to `tsconfig.json`.
 
 ```json
 {
-  "contentMappers": [{ "package": "@nyayo/lua" }]
+  "contentMappers": [{ "package": "@nyayo/rex" }]
 }
 ```
 
-Use the session and block IDs of your target pane in `main.ts`.
+Write the block plugin in Lua, then call its methods from `main.ts`.
 
-```ts
-import { runScript } from "@nyayo/rex";
-import { source } from "./sessions.lua";
+```lua
+local Notes = rex.block_type{
+  name = "demo.notes.list",
+  title = "Notes",
+}
 
-const agent = { session: "review", block: "agent" };
-const result = await runScript(source, agent);
-const sessions = result.sessions ?? [];
+Notes.methods.add = {
+  args = { text = "string" },
+  run = function(_, args)
+    return { text = args.text }
+  end,
+}
 ```
 
-The Rex preload reads the Lua source without executing it locally.
+```ts
+import { block } from "@nyayo/rex";
+import notes from "./notes.lua";
+
+const pane = { session: "review", block: "notes" };
+const notesBlock = block(notes, pane);
+const added = await notesBlock.add({ text: "ship 1.1" });
+```
+
+`createBlock`, `inspectBlock`, and `callBlock` wrap the Rex CLI.
+Lua scripts export `source` for `runScript`.
 
 ```bash
 node --import @nyayo/rex/register main.ts
