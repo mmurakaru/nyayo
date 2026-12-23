@@ -4,6 +4,7 @@ demo/next/.next/
 demo/next/next-env.d.ts
 *.tsbuildinfo
 .wrangler/
+.cloudflare/
 demo/tanstack-start/src/routeTree.gen.ts
 demo/tanstack-start/.tanstack/
 .env

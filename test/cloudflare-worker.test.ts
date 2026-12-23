@@ -26,7 +26,7 @@ test("a mapper can claim text files before Cloudflare handles them", (context) =
     [".txt"],
   );
 
-  for (const dependency of ["vite", "@cloudflare"]) {
+  for (const dependency of ["vite", "@cloudflare", "cf"]) {
     symlinkSync(
       join(demo, "node_modules", dependency),
       join(directory, "node_modules", dependency),
@@ -43,12 +43,17 @@ test("a mapper can claim text files before Cloudflare handles them", (context) =
   `,
   );
   writeFileSync(
-    join(directory, "wrangler.jsonc"),
-    JSON.stringify({
-      name: "notes",
-      main: "worker.ts",
-      compatibility_date: "2026-10-01",
-    }),
+    join(directory, "cloudflare.config.ts"),
+    `
+    import { defineConfig } from "cf/config";
+    export default defineConfig({
+      worker: {
+        name: "notes",
+        entrypoint: "./worker.ts",
+        compatibilityDate: "2026-10-01",
+      },
+    });
+  `,
   );
   writeFileSync(
     join(directory, "vite.config.ts"),
