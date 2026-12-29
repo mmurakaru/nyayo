@@ -35,7 +35,7 @@
     "prepack": "pnpm build && node -e \"require('node:fs').copyFileSync('../../NOTICE.txt', 'dist/NOTICE.txt')\""
   },
   "dependencies": {
-    "synckit": "0.12.4",
+    "synckit": "0.12.5",
     "vscode-jsonrpc": "10.0.2",
     "web-tree-sitter": "0.27.3"
   },
