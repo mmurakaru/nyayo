@@ -16,3 +16,7 @@ minimumReleaseAgeExclude:
   - "@shikijs/themes@4.7.0"
   - "@shikijs/types@4.7.0"
   - shiki@4.7.0
+
+overrides:
+  "@cloudflare/vite-plugin>ws": 8.23.4
+  "miniflare>ws": 8.23.4
