@@ -30,7 +30,7 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
-    "@lumis-sh/wasm-go": "0.26.6",
+    "@lumis-sh/wasm-go": "0.26.7",
     "@nyayo/core": "workspace:*"
   },
   "typescript": {

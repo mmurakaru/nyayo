@@ -31,7 +31,7 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
-    "@lumis-sh/wasm-lua": "0.26.5",
+    "@lumis-sh/wasm-lua": "0.26.6",
     "@nyayo/core": "workspace:*",
     "wasmoon": "1.16.0"
   },
