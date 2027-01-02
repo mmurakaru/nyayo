@@ -30,7 +30,7 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
-    "@lumis-sh/wasm-zig": "0.26.4",
+    "@lumis-sh/wasm-zig": "0.26.5",
     "@nyayo/core": "workspace:*",
     "koffi": "3.5.1"
   },

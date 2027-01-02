@@ -30,7 +30,7 @@
     "prepack": "pnpm build"
   },
   "dependencies": {
-    "@lumis-sh/wasm-rust": "0.26.7",
+    "@lumis-sh/wasm-rust": "0.26.8",
     "@nyayo/core": "workspace:*",
     "koffi": "3.5.1"
   },
